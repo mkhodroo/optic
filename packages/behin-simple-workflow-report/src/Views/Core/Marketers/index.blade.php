@@ -81,19 +81,56 @@
                                         <th>نام</th>
                                         <th>نام خانوادگی</th>
                                         <th>شماره موبایل</th>
+                                        @if (access('ویرایش بازاریاب') || access('حذف بازاریاب'))
+                                            <th class="text-center">عملیات</th>
+                                        @endif
                                     </tr>
                                 </thead>
                                 <tbody>
                                     @forelse ($marketers as $marketer)
                                         <tr>
                                             <td class="text-center text-muted">{{ $loop->iteration }}</td>
-                                            <td class="font-weight-bold">{{ $marketer->first_name }}</td>
-                                            <td>{{ $marketer->last_name }}</td>
-                                            <td dir="ltr" class="text-right">{{ $marketer->mobile }}</td>
+                                            @if (access('ویرایش بازاریاب'))
+                                                <td>
+                                                    <input form="edit-marketer-{{ $marketer->id }}" name="first_name" value="{{ $marketer->first_name }}" required maxlength="100" class="form-control form-control-sm">
+                                                </td>
+                                                <td>
+                                                    <input form="edit-marketer-{{ $marketer->id }}" name="last_name" value="{{ $marketer->last_name }}" required maxlength="100" class="form-control form-control-sm">
+                                                </td>
+                                                <td>
+                                                    <input form="edit-marketer-{{ $marketer->id }}" name="mobile" value="{{ $marketer->mobile }}" required maxlength="50" dir="ltr" class="form-control form-control-sm">
+                                                </td>
+                                            @else
+                                                <td class="font-weight-bold">{{ $marketer->first_name }}</td>
+                                                <td>{{ $marketer->last_name }}</td>
+                                                <td dir="ltr" class="text-right">{{ $marketer->mobile }}</td>
+                                            @endif
+                                            @if (access('ویرایش بازاریاب') || access('حذف بازاریاب'))
+                                                <td class="text-center text-nowrap">
+                                                    @if (access('ویرایش بازاریاب'))
+                                                        <form id="edit-marketer-{{ $marketer->id }}" method="POST" action="{{ route('simpleWorkflowReport.marketers.update', $marketer->id) }}" class="d-inline">
+                                                            @csrf
+                                                            @method('PUT')
+                                                        </form>
+                                                        <button form="edit-marketer-{{ $marketer->id }}" type="submit" class="btn btn-sm btn-outline-primary" title="ذخیره ویرایش">
+                                                            <i class="fa fa-save"></i>
+                                                        </button>
+                                                    @endif
+                                                    @if (access('حذف بازاریاب'))
+                                                        <form method="POST" action="{{ route('simpleWorkflowReport.marketers.destroy', $marketer->id) }}" class="d-inline" onsubmit="return confirm('از حذف این بازاریاب مطمئن هستید؟')">
+                                                            @csrf
+                                                            @method('DELETE')
+                                                            <button type="submit" class="btn btn-sm btn-outline-danger" title="حذف بازاریاب">
+                                                                <i class="fa fa-trash"></i>
+                                                            </button>
+                                                        </form>
+                                                    @endif
+                                                </td>
+                                            @endif
                                         </tr>
                                     @empty
                                         <tr>
-                                            <td colspan="4" class="text-center py-5">
+                                            <td colspan="{{ access('ویرایش بازاریاب') || access('حذف بازاریاب') ? 5 : 4 }}" class="text-center py-5">
                                                 <i class="fa fa-users fa-2x text-muted mb-3 d-block"></i>
                                                 <span class="text-muted">هنوز بازاریابی ثبت نشده است.</span>
                                             </td>

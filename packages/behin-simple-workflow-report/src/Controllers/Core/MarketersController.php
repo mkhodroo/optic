@@ -7,13 +7,13 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
+use Behin\SimpleWorkflow\Models\Entities\Marketers;
 
 class MarketersController extends Controller
 {
-    public function index(): View
+    public function index()
     {
-        $marketers = DB::table('wf_entity_marketers')
-            ->orderBy('first_name')
+        $marketers = Marketers::orderBy('first_name')
             ->orderBy('last_name')
             ->get();
 
@@ -31,13 +31,33 @@ class MarketersController extends Controller
             'last_name' => 'نام خانوادگی',
             'mobile' => 'شماره موبایل',
         ]);
-
-        DB::table('wf_entity_marketers')->insert($data + [
-            'created_at' => now(),
-            'updated_at' => now(),
-        ]);
+        Marketers::create($data);
 
         return redirect()->back()
             ->with('success', 'بازاریاب با موفقیت ثبت شد.');
+    }
+
+    public function update(Request $request, int $marketer): RedirectResponse
+    {
+        $data = $request->validate([
+            'first_name' => ['required', 'string', 'max:100'],
+            'last_name' => ['required', 'string', 'max:100'],
+            'mobile' => ['required', 'string', 'max:50'],
+        ], [], [
+            'first_name' => 'نام',
+            'last_name' => 'نام خانوادگی',
+            'mobile' => 'شماره موبایل',
+        ]);
+
+        Marketers::where('id', $marketer)->update($data);
+
+        return redirect()->back()->with('success', 'اطلاعات بازاریاب به‌روزرسانی شد.');
+    }
+
+    public function destroy(string $marketer): RedirectResponse
+    {
+        Marketers::where('id', $marketer)->delete();
+
+        return redirect()->back()->with('success', 'بازاریاب حذف شد.');
     }
 }
