@@ -8,6 +8,7 @@ use Behin\SimpleWorkflowReport\Controllers\Core\CustomersReportController;
 use Behin\SimpleWorkflowReport\Controllers\Core\FinReportController;
 use Behin\SimpleWorkflowReport\Controllers\Core\InventoryController;
 use Behin\SimpleWorkflowReport\Controllers\Core\MonthlyRequestsReportController;
+use Behin\SimpleWorkflowReport\Controllers\Core\MarketersController;
 use Behin\SimpleWorkflowReport\Controllers\Core\ProductController;
 use Behin\SimpleWorkflowReport\Controllers\Core\ReportController;
 use Behin\SimpleWorkflowReport\Controllers\Core\RoleReportFormController;
@@ -21,6 +22,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::name('simpleWorkflowReport.')->prefix('workflow-report')->middleware(['web', 'auth'])->group(function () {
     include __DIR__ . '/customer.php';
+    include __DIR__ . '/marketer.php';
+
     Route::get('index', [ReportController::class, 'index'])->name('index');
     Route::resource('report', ReportController::class);
     Route::resource('summary-report', SummaryReportController::class);
@@ -53,6 +56,7 @@ Route::name('simpleWorkflowReport.')->prefix('workflow-report')->middleware(['we
     Route::prefix('management')->name('management.')->group(function () {
         Route::view('processes', 'SimpleWorkflowReportView::Management.Processes.overview')->name('processes');
         Route::view('customers', 'SimpleWorkflowReportView::Management.Customers.overview')->name('customers');
+        
         Route::view('financial', 'SimpleWorkflowReportView::Management.Financial.overview')->name('financial');
         Route::view('inventory', 'SimpleWorkflowReportView::Management.Inventory.overview')->name('inventory');
         Route::view('devices', 'SimpleWorkflowReportView::Management.Devices.overview')->name('devices');

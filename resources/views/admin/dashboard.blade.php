@@ -306,6 +306,38 @@
                 </div>
             @endif
 
+            {{-- بازاریابان --}}
+            @if (auth()->user()->access('گزارش بازاریابان'))
+                <div class="col-lg-3 col-md-4 col-sm-6">
+
+                    <div class="material-card card-blue"
+                         onclick="window.location='{{ route('simpleWorkflowReport.marketers.index') }}'">
+
+                        <div class="material-card-content">
+
+                            <div class="material-icon">
+                                <i class="ion ion-person-stalker"></i>
+                            </div>
+
+                            <h3>{{ trans('بازاریابان') }}</h3>
+
+                            <p>{{ trans('مدیریت بازاریابان') }}</p>
+
+                        </div>
+
+                        <a href="{{ route('simpleWorkflowReport.marketers.index') }}"
+                           class="material-card-link">
+
+                            {{ trans('مشاهده بازاریابان') }}
+                            <i class="fa fa-arrow-left"></i>
+
+                        </a>
+
+                    </div>
+
+                </div>
+            @endif
+
         </div>
 
     </div>
