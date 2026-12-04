@@ -14,18 +14,6 @@
             </div>
         </div>
 
-        @if (session('success'))
-            <div class="alert alert-success alert-dismissible fade show" role="alert">
-                <i class="fa fa-check-circle ml-1"></i>{{ session('success') }}
-                <button type="button" class="close" data-dismiss="alert" aria-label="بستن"><span aria-hidden="true">&times;</span></button>
-            </div>
-        @endif
-        @if ($errors->any())
-            <div class="alert alert-danger" role="alert">
-                <i class="fa fa-exclamation-circle ml-1"></i>{{ $errors->first() }}
-            </div>
-        @endif
-
         <div class="row">
             @if (access('ثبت بازاریاب'))
             <div class="col-lg-4 mb-4">
