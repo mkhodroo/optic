@@ -37,7 +37,7 @@ class MarketersController extends Controller
             ->with('success', 'بازاریاب با موفقیت ثبت شد.');
     }
 
-    public function update(Request $request, int $marketer): RedirectResponse
+    public function update(Request $request, string $marketer): RedirectResponse
     {
         $data = $request->validate([
             'first_name' => ['required', 'string', 'max:100'],
